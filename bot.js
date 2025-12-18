@@ -1,7 +1,18 @@
+const express = require("express");
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.get("/", (req, res) => {
+  res.send("Bot is alive");
+});
+
+app.listen(PORT, () => {
+  console.log("Keep-alive server running on port", PORT);
+});
+
 const mineflayer = require("mineflayer");
 require("dotenv").config();
-
-
 
 // ================= CONFIG =================
 
@@ -61,8 +72,6 @@ const CONFIG = {
 //   }
 // }
 
-
-
 // ================= BOT START =================
 
 function startBot() {
@@ -106,7 +115,7 @@ function startBot() {
           console.log("Night detected. Sleeping...");
           sleeping = true;
           await bot.sleep(bed);
-          bot.chat("Good Night! Sleep tight! :D")
+          bot.chat("Good Night! Sleep tight! :D");
         } catch (err) {
           sleeping = false;
           console.log("Sleep failed:", err.message);
@@ -133,33 +142,33 @@ function startBot() {
   }
 
   // ---------------- CHAT ----------------
-//   let lastReply = 0;
-//   const CHAT_COOLDOWN = 5000;
+  //   let lastReply = 0;
+  //   const CHAT_COOLDOWN = 5000;
 
-//   bot.on("chat", async (username, message) => {
-//     if (username === bot.username) return;
-//     if (bot.isSleeping) return;
+  //   bot.on("chat", async (username, message) => {
+  //     if (username === bot.username) return;
+  //     if (bot.isSleeping) return;
 
-//     const now = Date.now();
-//     if (now - lastReply < CHAT_COOLDOWN) return;
+  //     const now = Date.now();
+  //     if (now - lastReply < CHAT_COOLDOWN) return;
 
-//     // Simple ping test
-//     if (message.toLowerCase() === "ping") {
-//       bot.chat("pong");
-//       lastReply = now;
-//       return;
-//     }
+  //     // Simple ping test
+  //     if (message.toLowerCase() === "ping") {
+  //       bot.chat("pong");
+  //       lastReply = now;
+  //       return;
+  //     }
 
-//     // Ignore long spam
-//     if (message.length > 100) return;
+  //     // Ignore long spam
+  //     if (message.length > 100) return;
 
-//     lastReply = now;
+  //     lastReply = now;
 
-//     const reply = await askGemini(message);
-//     if (!reply || reply.length > 100) return;
+  //     const reply = await askGemini(message);
+  //     if (!reply || reply.length > 100) return;
 
-//     bot.chat(reply);
-//   });
+  //     bot.chat(reply);
+  //   });
 
   // ---------------- RECONNECT ----------------
 
