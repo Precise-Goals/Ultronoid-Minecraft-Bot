@@ -1,0 +1,15 @@
+{
+  "name": "mineflayer-bot",
+  "version": "1.0.0",
+  "main": "bot.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "bun run bot.js",
+    "dev": "bun run bot.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.0",
+    "mineflayer": "^4.33.0",
+    "mineflayer-pathfinder": "^2.4.5"
+  }
+}
